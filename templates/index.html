@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Profile Card Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">ProfileGen</div>
+        <p>Create your personal profile card</p>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <h1>User Profile Card Generator</h1>
+            <p>Enter your details and generate a beautiful profile card.</p>
+        </section>
+
+        <div class="content-grid">
+
+            <!-- Profile Form -->
+
+            <section class="form-card">
+
+                <h2>Create Your Profile</h2>
+
+                {% if error %}
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('home') }}">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            maxlength="100"
+                            value="{{ request.form.get('name', '') }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">About You</label>
+
+                        <textarea
+                            id="bio"
+                            name="bio"
+                            placeholder="Write a short bio about yourself..."
+                            maxlength="500"
+                            rows="5"
+                            required
+                        >{{ request.form.get('bio', '') }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image_url">Profile Image URL</label>
+
+                        <input
+                            type="url"
+                            id="image_url"
+                            name="image_url"
+                            placeholder="https://example.com/image.jpg"
+                            value="{{ request.form.get('image_url', '') }}"
+                        >
+
+                        <small>
+                            Image URL is optional.
+                        </small>
+                    </div>
+
+                    <button type="submit" class="generate-btn">
+                        Generate Profile Card
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Profile Preview -->
+
+            <section class="preview-section">
+
+                <h2>Profile Preview</h2>
+
+                {% if profile %}
+
+                    <article class="profile-card">
+
+                        <div class="profile-banner"></div>
+
+                        <div class="profile-details">
+
+                            {% if profile.image_url %}
+
+                                <img
+                                    src="{{ profile.image_url }}"
+                                    alt="Profile picture"
+                                    class="profile-image"
+                                >
+
+                            {% else %}
+
+                                <div class="profile-placeholder">
+                                    👤
+                                </div>
+
+                            {% endif %}
+
+                            <h3>{{ profile.name }}</h3>
+
+                            <p class="profile-label">
+                                Personal Profile
+                            </p>
+
+                            <p class="profile-bio">{{ profile.bio }}</p>
+
+                            <div class="profile-footer">
+                                <span>ProfileGen</span>
+                                <span>My Profile Card</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <a href="{{ url_for('home') }}" class="reset-btn">
+                        Create Another Profile
+                    </a>
+
+                {% else %}
+
+                    <div class="empty-preview">
+                        <div class="empty-icon">👤</div>
+
+                        <h3>Your Profile Card</h3>
+
+                        <p>
+                            Enter your details and click Generate Profile
+                            Card to see your profile here.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>User Profile Card Generator | Python Flask Project</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
